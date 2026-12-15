@@ -1,0 +1,29 @@
+小鱼通讯 - Supabase 接入版
+
+本次改动：
+1. 使用 Supabase Auth 邮箱/密码注册和登录。
+2. Supabase JS 客户端开启 persistSession、自动刷新 token，登录状态存放在浏览器本地存储。
+3. 资料从 profiles 表读取和更新。
+4. 好友、好友申请、搜索、消息改为读取/写入 Supabase 数据表。
+5. 聊天页面订阅 Supabase Realtime 新消息。
+6. 退出登录调用 Supabase Auth signOut。
+
+首次配置步骤：
+1. 解压项目。
+2. 将 .env.example 复制一份并命名为 .env。
+3. 打开 .env，只需要把 VITE_SUPABASE_ANON_KEY 后面的文字替换为 Supabase 项目 Settings -> API Keys -> anon/public key。不要使用 service_role / secret key。
+4. 在 Supabase -> SQL Editor 中运行项目内的 supabase-setup.sql。
+5. 在项目目录运行：npm install
+6. 再运行：npm run dev
+
+当前已知数据库结构：
+profiles(id, account_id, display_name, avatar_url, bio, created_at)
+friends(id, user_id, friend_id, created_at)
+friend_requests(id, sender_id, receiver_id, message, status, created_at)
+messages(id, sender_id, receiver_id, content, created_at)
+
+重要：
+- 需要在 Supabase Auth -> URL Configuration 中设置正确的 Site URL / Redirect URLs（开发时加入本地 Vite 地址）。
+- 如果开启邮箱验证，注册后需先点邮箱验证链接才能登录。
+- 本地安装依赖/构建检查在当前执行环境中因 npm 安装超时未能完成，因此请在实际运行环境执行 npm install 后再启动验证。
+- 前端只使用 anon/public key；绝对不要把 service_role key 放进前端 .env。
